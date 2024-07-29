@@ -15,10 +15,12 @@ Campaigns are the first element to be considered in the app. There can be no Wes
 | Public | Boolean | | ✅ | Yes |
 
 ### Conceptual Data Model
-<img width="406" alt="Screenshot 2024-07-27 at 12 09 51" src="https://github.com/user-attachments/assets/3573b9a0-91a2-4a76-bb4d-9092982acad8">
+<img width="406" alt="Screenshot 2024-07-27 at 12 09 51" src="https://github.com/user-attachments/assets/461a503a-ef82-47e4-a6f8-a249c5165e83">
+
 
 ### Logical Data Model
-<img width="486" alt="Screenshot 2024-07-27 at 12 12 32" src="https://github.com/user-attachments/assets/76faee5f-e46a-48c0-8d78-7bfa3cc478db">
+<img width="486" alt="Screenshot 2024-07-27 at 12 12 32" src="https://github.com/user-attachments/assets/664bc5bd-9548-4632-a7ee-d419e4d86eac">
+
 
 ### Physical Data Model
 ```sql
