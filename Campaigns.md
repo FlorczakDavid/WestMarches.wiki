@@ -36,5 +36,26 @@ CREATE TABLE t_campaigns(
 ## Database Implementation
 
 ### DDL
+```sql
+DROP TABLE IF EXISTS t_campaigns;
+
+CREATE TABLE t_campaigns(
+	id_campaign INT GENERATED ALWAYS AS IDENTITY,
+  	campaign_name VARCHAR(200),
+   	campaign_desc VARCHAR(2000),
+   	campaign_img VARCHAR(42),
+   	campaign_is_public boolean NOT NULL,
+   	CONSTRAINT t_campaigns_ukey UNIQUE (campaign_name),
+   	CONSTRAINT t_campaigns_pkey PRIMARY KEY(id_campaign)
+);
+```
 
 ### DML
+```sql
+DELETE FROM t_campaigns;
+
+INSERT INTO t_campaigns (campaign_name, campaign_desc, campaign_is_public, campaign_img) VALUES 
+	('Par delà les sommets hercyniens', 'Un passage a été ouvert dans les montagnes hercyniennes, braverez vous les élements pour détérer les trésors enfouies?', TRUE, 'Lorem-ipsum-dolor-sit-amet.png'),
+	('Les mines esoteriques', 'Explorez les mines, déterrez les trésors.', TRUE, 'Lorem-ipsum-dolor-sit-amet.jpg'),
+	('ダンジョンクエスト', '魔王を飛ばし、姫様を救う', TRUE, 'Lorem-ipsum-dolor-sit-amet.webp');
+```
