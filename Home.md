@@ -6,8 +6,8 @@ It aims to provide a flexible and intuitive platform for both Players and DMs to
 
 ## Main Features
 * Make a Campaign
-* 2
-* 3
+* Make a hexmap
+* Add points of interest to the map
 
 ## Actors
 * prospect (guest): A futur user that has yet to make an account
