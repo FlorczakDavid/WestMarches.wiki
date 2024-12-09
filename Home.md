@@ -41,4 +41,4 @@ what can already be done on discord
 what is the minimum for an MVP?
 what is the last idea goal
 
-* [HexMap](https://github.com/FlorczakDavid/WestMarches/wiki/HexMap)
+* [HexMap](https://github.com/FlorczakDavid/WestMarches/wiki/World-Maps/)
