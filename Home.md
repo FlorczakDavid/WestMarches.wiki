@@ -6,7 +6,7 @@ It aims to provide a flexible and intuitive platform for both Players and DMs to
 
 ----
 
-* [Needs, contexte, analysis and work organisation](https://github.com/FlorczakDavid/WestMarches/wiki/Needs,-contexte,-analysis-and-work-organisation)
+* [Needs, context, analysis and work organisation](https://github.com/FlorczakDavid/WestMarches/wiki/Needs,-contexte,-analysis-and-work-organisation)
 * [Architecture](https://github.com/FlorczakDavid/WestMarches/wiki/Architecture)
 * [Conception](https://github.com/FlorczakDavid/WestMarches/wiki/Conception)
 * [Implementation](https://github.com/FlorczakDavid/WestMarches/wiki/Implementation)
