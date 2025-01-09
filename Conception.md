@@ -1,0 +1,3 @@
+- [ ] Maquettage d'une fonctionnalité représentative (1 zoning, 1 wireframe, montrer/expliquer versions responsives/adaptatives si justifiées), charte graphique, "maquette statique" (intégration HTML/CSS)
+- [ ] Conception de la base de données avec la méthode MERISE (MCD, MLD, MPD non dénormalisé, traduction graduelle de l’expression de besoin au MPD)
+- [ ] Conception des traitements avec cas d'utilisation et classes métiers + diagrammes UML (diagramme de classe(c’est quoi une classe, c’est quoi l’orienté objet), diagramme de sequences(communication entre controller - service - repository … communication du click à l’output en passant par la bdd), )
