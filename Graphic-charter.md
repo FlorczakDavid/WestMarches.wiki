@@ -1,9 +1,6 @@
 # Graphic charter
-## Light mode
 ### Logo
 ### Color palette
-### Typography 
-## Dark mode
-### Logo
-### Color palette
+#### Light mode
+#### Dark mode
 ### Typography 
