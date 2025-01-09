@@ -1,0 +1,2 @@
+- [ ] Présentation architecture multicouches (pourquoi, responsabilités des couches, avantages, inconvénients) (couches -> layer)
+- [ ] Stack, principaux langages, frameworks et outils, pertinence de la stack par rapport à l'architecture et en quoi elle répond aux besoins
