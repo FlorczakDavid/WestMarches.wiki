@@ -1,0 +1,5 @@
+- [ ] Personae (objectifs, frustrations, identification des acteurs), benchmark/SWOT/Moscow...
+- [ ] Principales fonctionnalités identifiées/priorisées, liens avec les personae (acteurs)
+- [ ] Objectifs de qualité, de sécurité : bonnes pratiques, éco-conception, accessibilité, PoLP, tests
+- [ ] Gestion de projet (probablement kanban, captures d'un dashboard, zoom sur une fonctionnalité avec spécifications détaillées), contraintes de temps
+- [ ] Évoquer Git/GitHub (stratégies de repository/branche)
