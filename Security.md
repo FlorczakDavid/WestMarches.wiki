@@ -1,0 +1,2 @@
+- [ ] Zoom sur l'authentification (JWT, signature, chiffrement mot de passe...)
+- [ ] Veille sur la sécurité (travail à faire en autonomie d'ici là) // dé-priorisé 
