@@ -1,5 +1,15 @@
-- [ ] Personae (objectifs, frustrations, identification des acteurs), benchmark/SWOT/Moscow...
-- [ ] Principales fonctionnalités identifiées/priorisées, liens avec les personae (acteurs)
-- [ ] Objectifs de qualité, de sécurité : bonnes pratiques, éco-conception, accessibilité, PoLP, tests
-- [ ] Gestion de projet (probablement kanban, captures d'un dashboard, zoom sur une fonctionnalité avec spécifications détaillées), contraintes de temps
-- [ ] Évoquer Git/GitHub (stratégies de repository/branche)
+# Needs, context, analysis and work organisation
+## Personae
+### Player
+### Dungeon Master
+## Main Features
+* Make a Campaign
+* Make a hexmap
+* Add points of interest to the map
+## Quality and Security goals
+### Best practices
+### Green IT
+### Accessibility
+### TDD
+## Project management
+### Kanban
