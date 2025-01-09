@@ -1,0 +1,2 @@
+- [ ] Extraits de code (incluant structure des projets) en se basant sur une fonctionnalité représentative (même que pour le maquettage) du front jusqu'à la base (idéalement un create ou un update d'une ressource) avec code qui apporte de la valeur (router lazy loading, composants html/logique, validation, appels back, controller/service/repository/entité (mapping) et DTO (validation), logique métier
+- [ ] Extraits SQL (script DDL avec dénormalisation, script DML qui insère des données initiales et/ou de tests)
