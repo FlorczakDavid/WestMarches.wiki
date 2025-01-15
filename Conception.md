@@ -7,6 +7,7 @@
 
 ## Database
 * User
+* [Events](https://github.com/FlorczakDavid/WestMarches/wiki/Events)
 * [Campaigns](https://github.com/FlorczakDavid/WestMarches/wiki/Campaigns)
 * HexMap
 
