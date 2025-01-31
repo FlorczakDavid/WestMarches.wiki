@@ -46,50 +46,50 @@
 ### Physical Data Model
 ```sql
 CREATE TABLE t_users(
-   email VARCHAR(50),
-   password VARCHAR(50),
-   username VARCHAR(50),
+   email VARCHAR(255),
+   password CHAR(60) NOT NULL, -- bcrypt
+   username VARCHAR(50) NOT NULL,
    PRIMARY KEY(email)
 );
 
 CREATE TABLE t_maps(
-   email VARCHAR(50),
-   name VARCHAR(50),
-   width SMALLINT,
-   height SMALLINT,
+   email VARCHAR(255),
+   name VARCHAR(100),
+   width SMALLINT CHECK (width > 0),
+   height SMALLINT CHECK (width > 0),
    PRIMARY KEY(email, name),
-   FOREIGN KEY(email) REFERENCES t_users(email)
+   FOREIGN KEY(email) REFERENCES t_users(email) ON DELETE CASCADE
 );
 
 CREATE TABLE t_tiles(
-   email_map_name VARCHAR(50),
-   map_name VARCHAR(50),
-   coordinates TEXT,
+   email VARCHAR(255),
+   map_name VARCHAR(100),
+   coordinates GEOMETRY, -- PostGIS
    terrain VARCHAR(50),
-   description VARCHAR(500),
-   PRIMARY KEY(email_map_name, map_name, coordinates),
-   FOREIGN KEY(email_map_name, map_name) REFERENCES t_maps(email, name)
+   description TEXT,
+   PRIMARY KEY(email, map_name, coordinates),
+   FOREIGN KEY(email, map_name) REFERENCES t_maps(email, name) ON DELETE CASCADE
 );
 
 CREATE TABLE t_points_of_interest(
-   email_map_name VARCHAR(50),
-   map_name VARCHAR(50),
-   coordinates TEXT,
+   email VARCHAR(255),
+   map_name VARCHAR(100),
+   coordinates GEOMETRY,
    name VARCHAR(100),
-   description VARCHAR(5000),
-   PRIMARY KEY(email_map_name, map_name, coordinates, name),
-   FOREIGN KEY(email_map_name, map_name, coordinates) REFERENCES t_tiles(email_map_name, map_name, coordinates)
+   description TEXT,
+   PRIMARY KEY(email, map_name, coordinates, name),
+   FOREIGN KEY(email, map_name, coordinates) REFERENCES t_tiles(email, map_name, coordinates) ON DELETE CASCADE
 );
 
 CREATE TABLE t_events(
-   email_map_name_poi_name VARCHAR(50),
-   map_name_poi_name VARCHAR(50),
-   coordinates_poi_name TEXT,
+   email VARCHAR(255),
+   map_name VARCHAR(100),
+   coordinates GEOMETRY,
    poi_name VARCHAR(100),
    name VARCHAR(100),
-   description VARCHAR(5000),
-   PRIMARY KEY(email_map_name_poi_name, map_name_poi_name, coordinates_poi_name, poi_name, name),
-   FOREIGN KEY(email_map_name_poi_name, map_name_poi_name, coordinates_poi_name, poi_name) REFERENCES t_points_of_interest(email_map_name, map_name, coordinates, name)
+   description TEXT,
+   PRIMARY KEY(email, map_name, coordinates, poi_name, name),
+   FOREIGN KEY(email, map_name, coordinates, poi_name) REFERENCES t_points_of_interest(email, map_name, coordinates, name) ON DELETE CASCADE
 );
 ```
 
