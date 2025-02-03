@@ -96,5 +96,108 @@ CREATE TABLE t_events(
 ## Database Implementation
 
 ### DDL
+```sql
+DROP TABLE IF EXISTS t_events, t_points_of_interest, t_tiles, t_maps, t_users;
+
+CREATE TABLE t_users(
+	id INT GENERATED ALWAYS AS IDENTITY,
+    email VARCHAR(255) NOT NULL,
+    password CHAR(60) NOT NULL, -- bcrypt
+    username VARCHAR(50) NOT NULL,
+    CONSTRAINT t_users_pkey PRIMARY KEY(id),
+    CONSTRAINT t_users_ukey UNIQUE (email)
+);
+
+CREATE TABLE t_maps(
+	id INT GENERATED ALWAYS AS IDENTITY,
+    user_id INT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    width SMALLINT CHECK (width > 0),
+    height SMALLINT CHECK (height > 0),
+    CONSTRAINT t_maps_pkey PRIMARY KEY (id),
+    CONSTRAINT t_maps_ukey UNIQUE (user_id, name),
+    CONSTRAINT t_users_maps_fkey FOREIGN KEY(user_id) REFERENCES t_users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE t_tiles(
+	id INT GENERATED ALWAYS AS IDENTITY,
+    map_id INT NOT NULL,
+    coordinates GEOMETRY NOT NULL, -- PostGIS
+    terrain VARCHAR(50),
+    description TEXT,
+    CONSTRAINT t_maps_tiles_pkey PRIMARY KEY(id),
+    CONSTRAINT t_maps_tiles_ukey UNIQUE(map_id, coordinates),
+    CONSTRAINT t_maps_tiles_fkey FOREIGN KEY(map_id) REFERENCES t_maps(id) ON DELETE CASCADE
+);
+
+CREATE TABLE t_points_of_interest(
+	id INT GENERATED ALWAYS AS IDENTITY,
+	tile_id INT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    CONSTRAINT t_tiles_points_of_interest_pkey PRIMARY KEY(id),
+    CONSTRAINT t_tiles_points_of_interest_ukey UNIQUE(tile_id, name),
+    CONSTRAINT t_tiles_points_of_interest_fkey FOREIGN KEY(tile_id) REFERENCES t_tiles(id) ON DELETE CASCADE
+);
+
+CREATE TABLE t_events(
+	id INT GENERATED ALWAYS AS IDENTITY,
+	poi_id INT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    CONSTRAINT t_points_of_interest_events_pkey PRIMARY KEY(id),
+    CONSTRAINT t_points_of_interest_events_ukey UNIQUE(poi_id, name),
+    CONSTRAINT t_points_of_interest_events_fkey FOREIGN KEY(poi_id) REFERENCES t_points_of_interest(id) ON DELETE CASCADE
+);
+```
 
 ### DML
+```sql
+-- Insert users
+INSERT INTO t_users (email, password, username) VALUES
+('user1@example.com', 'hashedpassword1', 'UserOne'),
+('user2@example.com', 'hashedpassword2', 'UserTwo');
+
+-- Store user IDs for reference
+WITH users AS (
+    SELECT id FROM t_users ORDER BY id
+)
+-- Insert maps
+INSERT INTO t_maps (user_id, name, width, height) VALUES
+((SELECT id FROM users OFFSET 0 LIMIT 1), 'Map One', 4, 3),
+((SELECT id FROM users OFFSET 0 LIMIT 1), 'Map Two', 5, 4),
+((SELECT id FROM users OFFSET 1 LIMIT 1), 'Map Three', 3, 3);
+
+-- Store map IDs for reference
+WITH maps AS (
+    SELECT id FROM t_maps ORDER BY id
+)
+-- Insert tiles
+INSERT INTO t_tiles (map_id, coordinates, terrain, description) VALUES
+((SELECT id FROM maps OFFSET 0 LIMIT 1), ST_SetSRID(ST_MakePoint(0, 0), 4326), 'Grass', 'Starting point'),
+((SELECT id FROM maps OFFSET 0 LIMIT 1), ST_SetSRID(ST_MakePoint(1, 1), 4326), 'Forest', 'Dense trees'),
+((SELECT id FROM maps OFFSET 0 LIMIT 1), ST_SetSRID(ST_MakePoint(3, 2), 4326), 'Mountain', 'Rocky terrain'),
+((SELECT id FROM maps OFFSET 1 LIMIT 1), ST_SetSRID(ST_MakePoint(2, 3), 4326), 'Desert', 'Hot and dry'),
+((SELECT id FROM maps OFFSET 2 LIMIT 1), ST_SetSRID(ST_MakePoint(1, 2), 4326), 'Swamp', 'Muddy and wet');
+
+-- Store tile IDs for reference
+WITH tiles AS (
+    SELECT id FROM t_tiles ORDER BY id
+)
+-- Insert points of interest
+INSERT INTO t_points_of_interest (tile_id, name, description) VALUES
+((SELECT id FROM tiles OFFSET 0 LIMIT 1), 'Village', 'A small farming village'),
+((SELECT id FROM tiles OFFSET 1 LIMIT 1), 'Ancient Ruins', 'Remnants of a lost civilization'),
+((SELECT id FROM tiles OFFSET 2 LIMIT 1), 'Cave Entrance', 'A dark and foreboding cave'),
+((SELECT id FROM tiles OFFSET 3 LIMIT 1), 'Oasis', 'A lush refuge in the desert');
+
+-- Store POI IDs for reference
+WITH pois AS (
+    SELECT id FROM t_points_of_interest ORDER BY id
+)
+-- Insert events
+INSERT INTO t_events (poi_id, name, description) VALUES
+((SELECT id FROM pois OFFSET 0 LIMIT 1), 'Festival', 'A yearly celebration in the village'),
+((SELECT id FROM pois OFFSET 1 LIMIT 1), 'Ghost Sighting', 'A mysterious ghost appears at night'),
+((SELECT id FROM pois OFFSET 2 LIMIT 1), 'Bandit Ambush', 'Bandits lurk near the cave entrance');
+```
